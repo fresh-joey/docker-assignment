@@ -16,8 +16,7 @@ docker-assignment/
     ├── docker-compose.png
     ├── docker-images.png
     ├── docker-network.png
-    ├── docker-volume.png
-    └── dockerhub-repository.png
+    └── docker-volume.png
 ```
 
 ## Build and run
@@ -68,4 +67,4 @@ docker compose push app
 
 ## Screenshots
 
-Screenshots in `screenshots/` show the application, Compose services, images, network, volume, and Docker Hub repository.
+Screenshots in `screenshots/` show the application, Compose services, images, network, and volume.
