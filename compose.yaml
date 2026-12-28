@@ -1,0 +1,30 @@
+services:
+  app:
+    build: .
+    image: freshjoey/love-calculator:latest
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL: postgresql://loveapp:loveapp@db:5432/lovecalculator
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: lovecalculator
+      POSTGRES_USER: loveapp
+      POSTGRES_PASSWORD: loveapp
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U loveapp -d lovecalculator"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
